@@ -1,0 +1,16 @@
+# Exact versions used for the reported results.
+# CPU-only PyTorch wheels come from the PyTorch index (no CUDA download needed).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxconverter-common==1.16.0
+numpy==2.4.6
+pandas==3.1.1
+pillow==13.0.0
+pyyaml==6.0.3
+psutil==7.2.2
+matplotlib==3.11.2
+tabulate==0.10.0
+pytest==9.0.1

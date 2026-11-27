@@ -1,0 +1,24 @@
+# Tiny end-to-end test: same pipeline as default.yaml, 20 images, short timings.
+# Results go to the git-ignored cache folder so they can never be mistaken
+# for real results.
+base: default.yaml
+
+paths:
+  results_dir: cache/smoke_results
+  figures_dir: cache/smoke_figures
+
+dataset:
+  eval_per_class: 2
+  calib_per_class: 2
+
+runtime:
+  eval_batch_size: 10
+
+latency:
+  warmup_runs: 5
+  timed_runs: 30
+  throughput_batch_size: 8
+  throughput_runs: 3
+
+attacks:
+  batch_size: 10

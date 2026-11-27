@@ -1,0 +1,79 @@
+# Single source of truth for the whole benchmark.
+# Every script reads this file; nothing experiment-related is hard-coded.
+
+seed: 0
+
+paths:                      # all relative to the repository root
+  data_dir: data            # dataset (git-ignored)
+  models_dir: models_cache  # exported / quantized ONNX files (git-ignored)
+  cache_dir: cache          # preprocessed images, cached predictions (git-ignored)
+  results_dir: results      # CSV / JSON results (committed)
+  figures_dir: figures      # plots (committed)
+
+dataset:
+  name: imagenette2-320
+  url: https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz
+  eval_per_class: 100       # 10 classes -> 1,000 evaluation images (validation split)
+  calib_per_class: 20       # 10 classes -> 200 calibration images (training split)
+  resize: 256               # shorter side, bilinear
+  crop: 224                 # center crop
+
+models:
+  - mobilenet_v3_small
+  - mobilenet_v3_large
+  - resnet18
+  - efficientnet_b0
+
+variants:
+  - fp32                    # baseline
+  - fp16                    # half-precision weights and activations
+  - int8_dynamic            # weights INT8, activation ranges computed at run time
+  - int8_static_pt          # QDQ, calibrated, one scale per weight tensor
+  - int8_static_pc          # QDQ, calibrated, one scale per output channel
+  - int8_static_pc_pctl     # as above, but percentile (99.999) instead of MinMax calibration
+
+export:
+  opset: 17
+
+quantization:
+  calibration_method: MinMax
+  calibration_batch_size: 10
+
+runtime:
+  eval_threads: 8           # threads for accuracy evaluation (does not affect results)
+  eval_batch_size: 50
+
+latency:
+  threads: 4                # fixed thread count for all latency numbers
+  warmup_runs: 20
+  timed_runs: 200           # batch size 1
+  throughput_batch_size: 32
+  throughput_runs: 10
+
+# Each corruption has three severity levels (index 0 = mildest).
+corruptions:
+  gaussian_noise: [0.04, 0.08, 0.16]   # noise std, pixel range [0, 1]
+  gaussian_blur: [1.0, 2.0, 3.0]       # blur sigma in pixels
+  brightness: [1.3, 1.6, 2.0]          # multiplicative factor
+  contrast: [0.6, 0.4, 0.2]            # contrast factor (1.0 = unchanged)
+  jpeg: [30, 15, 7]                    # JPEG quality
+
+# Adversarial examples are crafted on the FP32 PyTorch model, then transferred.
+attacks:
+  epsilons: [1, 2, 4]       # L-infinity budget in units of 1/255
+  batch_size: 25
+  fgsm:
+    enabled: true
+  pgd:
+    enabled: true
+    steps: 10
+    step_size_factor: 0.25  # step = factor * epsilon
+
+# Follow-up study of the INT8 collapse (scripts/run_followup.py)
+followup:
+  models: [mobilenet_v3_small, mobilenet_v3_large, resnet18, efficientnet_b0]
+  sensitivity_models: [mobilenet_v3_small, mobilenet_v3_large, efficientnet_b0]
+  eval_per_class: 100       # evaluation images per class used by the follow-up
+  entropy_bins: 2048        # histogram bins for entropy (KL) calibration
+  entropy_quantized_bins: 128
+  mixed_precision_keep: [0, 1, 2, 4, 8, 16]   # most sensitive layers kept in FP32

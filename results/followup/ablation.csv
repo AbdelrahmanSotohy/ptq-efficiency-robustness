@@ -1,0 +1,37 @@
+model,recipe,description,n,top1,top5,agreement_fp32
+mobilenet_v3_small,fp32,FP32 reference,1000,76.2,94.4,100.0
+mobilenet_v3_small,weights_only_pt,"INT8 weights only, per-tensor",1000,0.1,0.1,0.3
+mobilenet_v3_small,weights_only_pc,"INT8 weights only, per-channel",1000,77.6,93.8,92.8
+mobilenet_v3_small,activations_only,"INT8 activations only (16-bit weights), MinMax",1000,2.0,4.9,2.3
+mobilenet_v3_small,w8a8_pt_minmax,"INT8 weights + activations, per-tensor, MinMax",1000,0.0,0.0,0.0
+mobilenet_v3_small,w8a8_pc_minmax,"INT8 weights + activations, per-channel, MinMax",1000,1.4,4.5,1.8
+mobilenet_v3_small,w8a8_pc_entropy,"INT8 weights + activations, per-channel, entropy (KL)",1000,10.5,18.9,11.1
+mobilenet_v3_small,w8a8_pc_percentile,"INT8 weights + activations, per-channel, percentile 99.999",1000,2.6,8.1,2.9
+mobilenet_v3_small,w8a8_pc_minmax_conv_only,"As per-channel MinMax, but only Conv/Gemm layers quantized",1000,0.9,2.4,0.9
+mobilenet_v3_large,fp32,FP32 reference,1000,86.7,98.9,100.0
+mobilenet_v3_large,weights_only_pt,"INT8 weights only, per-tensor",1000,87.0,98.6,90.2
+mobilenet_v3_large,weights_only_pc,"INT8 weights only, per-channel",1000,87.9,98.8,96.2
+mobilenet_v3_large,activations_only,"INT8 activations only (16-bit weights), MinMax",1000,80.2,98.5,87.1
+mobilenet_v3_large,w8a8_pt_minmax,"INT8 weights + activations, per-tensor, MinMax",1000,80.7,97.1,83.8
+mobilenet_v3_large,w8a8_pc_minmax,"INT8 weights + activations, per-channel, MinMax",1000,82.0,98.0,86.9
+mobilenet_v3_large,w8a8_pc_entropy,"INT8 weights + activations, per-channel, entropy (KL)",1000,77.9,96.6,82.9
+mobilenet_v3_large,w8a8_pc_percentile,"INT8 weights + activations, per-channel, percentile 99.999",1000,86.8,98.5,92.9
+mobilenet_v3_large,w8a8_pc_minmax_conv_only,"As per-channel MinMax, but only Conv/Gemm layers quantized",1000,79.9,97.6,86.7
+resnet18,fp32,FP32 reference,1000,77.2,95.1,100.0
+resnet18,weights_only_pt,"INT8 weights only, per-tensor",1000,77.1,94.3,96.0
+resnet18,weights_only_pc,"INT8 weights only, per-channel",1000,78.0,94.6,98.5
+resnet18,activations_only,"INT8 activations only (16-bit weights), MinMax",1000,77.8,94.9,97.5
+resnet18,w8a8_pt_minmax,"INT8 weights + activations, per-tensor, MinMax",1000,77.3,94.4,95.5
+resnet18,w8a8_pc_minmax,"INT8 weights + activations, per-channel, MinMax",1000,78.2,94.9,97.1
+resnet18,w8a8_pc_entropy,"INT8 weights + activations, per-channel, entropy (KL)",1000,63.4,88.3,72.2
+resnet18,w8a8_pc_percentile,"INT8 weights + activations, per-channel, percentile 99.999",1000,78.5,95.0,97.1
+resnet18,w8a8_pc_minmax_conv_only,"As per-channel MinMax, but only Conv/Gemm layers quantized",1000,77.9,94.8,95.9
+efficientnet_b0,fp32,FP32 reference,1000,84.8,98.9,100.0
+efficientnet_b0,weights_only_pt,"INT8 weights only, per-tensor",1000,0.0,0.3,0.0
+efficientnet_b0,weights_only_pc,"INT8 weights only, per-channel",1000,84.5,98.8,97.1
+efficientnet_b0,activations_only,"INT8 activations only (16-bit weights), MinMax",1000,26.2,49.1,26.8
+efficientnet_b0,w8a8_pt_minmax,"INT8 weights + activations, per-tensor, MinMax",1000,0.0,0.3,0.0
+efficientnet_b0,w8a8_pc_minmax,"INT8 weights + activations, per-channel, MinMax",1000,25.4,48.6,26.9
+efficientnet_b0,w8a8_pc_entropy,"INT8 weights + activations, per-channel, entropy (KL)",1000,76.2,96.2,81.9
+efficientnet_b0,w8a8_pc_percentile,"INT8 weights + activations, per-channel, percentile 99.999",1000,68.7,94.1,77.0
+efficientnet_b0,w8a8_pc_minmax_conv_only,"As per-channel MinMax, but only Conv/Gemm layers quantized",1000,23.4,44.0,24.4

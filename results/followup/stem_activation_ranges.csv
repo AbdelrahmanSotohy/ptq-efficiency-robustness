@@ -1,0 +1,9 @@
+model,tensor,min,max,int8_step,channels,dead_channels,largest_channel_absmax,median_channel_absmax,range_over_median_channel,live_channels_below_one_step
+mobilenet_v3_small,first conv output,-98.98,87.09,0.7297,16,0,98.98,5.947,31.3,4
+mobilenet_v3_small,second conv input,-0.38,87.09,0.343,16,0,87.09,5.258,16.6,3
+mobilenet_v3_large,first conv output,-52.21,55.17,0.4211,16,0,55.17,9.223,11.6,0
+mobilenet_v3_large,second conv input,-0.38,55.17,0.2178,16,0,55.17,9.047,6.1,0
+resnet18,first conv output,-5.41,5.54,0.0429,64,8,5.54,2.9,3.8,0
+resnet18,second conv input,0.0,5.54,0.0217,64,8,5.54,2.9,1.9,0
+efficientnet_b0,first conv output,-97.64,98.98,0.7711,32,0,98.98,13.316,14.8,1
+efficientnet_b0,second conv input,-0.28,98.98,0.3893,32,0,98.98,11.595,8.6,3
